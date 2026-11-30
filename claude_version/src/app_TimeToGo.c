@@ -64,6 +64,16 @@ extern void GLCD_data(uint8_t character);
 #define OS_ERR_NONE OS_NO_ERR
 #endif
 
+/* 버전 차이: 2.8x는 OSVersion()=286(x100), 스택 사용량 단위 바이트
+             2.9x는 OSVersion()=29300(x10000), 스택 사용량 단위 OS_STK 칸 */
+#if OS_VERSION >= 10000u
+#define TTG_OS_VER_DIV      10000u
+#define TTG_STK_USED_UNIT   sizeof(OS_STK)
+#else
+#define TTG_OS_VER_DIV      100u
+#define TTG_STK_USED_UNIT   1u
+#endif
+
 #define MS2TICKS(ms)  ((INT16U)((((uint32_t)(ms)) * OS_TICKS_PER_SEC + 999u) / 1000u))
 
 /* ------------------------------------------------------------------ Task 스택 */
@@ -539,12 +549,14 @@ static void cmd_stat(void)
     uint8_t i;
     lock(); memcpy(used, g_stk_used, sizeof(used)); ctx = g_ctx_per_sec; drops = g_key_drops; unlock();
     sprintf(b, "uC/OS-II V%u.%02u  TASKS %u (APP 10)  CPU %u%%  CTX/S %lu  KEY DROP %lu\r\n",
-            (unsigned)(OSVersion() / 100u), (unsigned)(OSVersion() % 100u), (unsigned)OSTaskCtr,
+            (unsigned)(OSVersion() / TTG_OS_VER_DIV), (unsigned)((OSVersion() * 100u / TTG_OS_VER_DIV) % 100u),
+            (unsigned)OSTaskCtr,
             (unsigned)OSCPUUsage, (unsigned long)ctx, (unsigned long)drops);
     uart_puts(b);
     for (i = 0; i < 10u; i++) {
-        sprintf(b, "  T%-2u %-9s PRIO %2u  STACK %4lu/%u\r\n", (unsigned)(i + 1u), names[i],
-                (unsigned)(TTG_PRIO_CLOCK + i), (unsigned long)used[i], (unsigned)sizes[i] * 4u);
+        sprintf(b, "  T%-2u %-9s PRIO %2u  STACK %4lu/%u bytes\r\n", (unsigned)(i + 1u), names[i],
+                (unsigned)(TTG_PRIO_CLOCK + i), (unsigned long)(used[i] * TTG_STK_USED_UNIT),
+                (unsigned)sizes[i] * (unsigned)sizeof(OS_STK));
         uart_puts(b);
     }
 }

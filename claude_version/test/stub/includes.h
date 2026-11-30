@@ -7,6 +7,7 @@ typedef uint32_t OS_CPU_SR; typedef uint16_t OS_FLAGS; typedef uint8_t BOOLEAN;
 typedef struct os_event OS_EVENT; typedef struct os_flag_grp OS_FLAG_GRP;
 typedef struct { INT32U OSFree, OSUsed; } OS_STK_DATA;
 #define OS_TICKS_PER_SEC 1000u
+#define OS_VERSION 286u
 #define OS_CRITICAL_METHOD 3u
 #define OS_MAX_QS 4u
 #define OS_MUTEX_EN 1u

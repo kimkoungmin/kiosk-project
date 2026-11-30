@@ -250,7 +250,7 @@ static void scr_time(const TTG_GlcdIn *in)
 static void menu_cell(const TTG_GlcdIn *in, int cx, int cy, uint8_t slot)
 {
     uint8_t m = (uint8_t)(in->ui.page * 3u + slot);
-    char buf[16], t[8];
+    char buf[24], t[12];
     int ok = ttg_ui_menu_selectable(&in->ui, m, in->receive_ms);
     text(cx + 2, cy + 2, k_menu_ko[m]);
     fmt_mmss(t, in->receive_ms[m]);
@@ -294,7 +294,7 @@ static void scr_type(const TTG_GlcdIn *in)
 
 static void scr_confirm(const TTG_GlcdIn *in)
 {
-    char t[8];
+    char t[12];
     uint8_t m = in->ui.menu;
     draw_drink(2, 2, 2, m, in->ui.variant);
     text(46, 0, k_menu_ko[m]);
