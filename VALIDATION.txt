@@ -1,0 +1,59 @@
+2026-11-29 board integration
+
+make: Entering directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+gcc -std=c99 -Wall -Wextra -Werror -fsanitize=address,undefined -g -Isrc src/ttg_core.c src/ttg_ui.c src/ttg_graphics.c tests/test_app.c -o build/test_app
+./build/test_app
+PASS 12 variants, final physical buttons, zero/range limits
+PASS 6x, 3s GLCD/LCD/alarm, next manufacture continues, 16-cell progress, READY history
+PASS skill fixed on all existing orders; new order uses updated skill
+PASS final recheck returns to same page/time; page bounds
+PASS all-menu unavailable, 3s home return, manufacturing continues
+PASS cumulative 10-order cap after completion, NO ORDER, excluded commands rejected
+PASS menu/category/confirmation graphics
+gcc -std=c99 -Wall -Wextra -Werror -Icourse -Isrc course/course_input.c src/ttg_core.c src/ttg_ui.c tests/test_course_input.c -o build/test_course_input
+./build/test_course_input
+PASS raw zero, timeout, unmapped code, duplicate map rejection, two deliberate +1 presses, timed order and completion
+gcc -std=c99 -Wall -Wextra -Werror -Icourse tests/test_press_only.c -o build/test_press_only
+./build/test_press_only
+PASS press-only scanner: bounce rejected, 30ms stability, 5s hold one event, second press accepted
+make: Leaving directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+
+make: Entering directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -mfloat-abi=soft -std=gnu99 -Os -g3 -ffunction-sections -fdata-sections -Wall -Wextra -Isrc -Iplatform -Iconfig -Ivendor/ucos2 -Ivendor/port -MMD -MP -Iboard src/main.c src/ttg_core.c src/ttg_ui.c src/ttg_graphics.c board/board.c board/PE12864_drv_5x7eng.c board/I2C_LCD_drv.c platform/startup.c vendor/port/os_cpu_c.c vendor/port/os_cpu_a.S vendor/ucos2/os_core.c vendor/ucos2/os_task.c vendor/ucos2/os_time.c vendor/ucos2/os_mutex.c vendor/ucos2/os_sem.c vendor/ucos2/os_flag.c vendor/ucos2/os_mbox.c vendor/ucos2/os_mem.c vendor/ucos2/os_q.c vendor/ucos2/os_tmr.c -Tplatform/stm32f103ve.ld -nostartfiles --specs=nano.specs --specs=nosys.specs -Wl,--gc-sections,-Map=build/time_to_go_board.map -o build/time_to_go_board.elf
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-objcopy -O ihex build/time_to_go_board.elf build/time_to_go_board.hex
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-objcopy -O binary build/time_to_go_board.elf build/time_to_go_board.bin
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-size build/time_to_go_board.elf
+   text	   data	    bss	    dec	    hex	filename
+  25688	    104	  42520	  68312	  10ad8	build/time_to_go_board.elf
+make: Leaving directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+
+Board mapping test: PASS all 16 scan positions, no key, flash-record validation/corruption, duplicate labels, SW1 exclusion and output pin rejection.
+No physical target was connected. Flash erase/program hardware, first-use setup, physical timing, LCD/GLCD rendering and switches have NOT been hardware-tested.
+Firmware SHA256: ff7c2998cca9c543144838dfa29abeca5cb3e51315b18a7cd6a81a8f5d466390
+
+KOREAN UPDATE
+make: Entering directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+gcc -std=c99 -Wall -Wextra -Werror -fsanitize=address,undefined -g -Isrc src/ttg_core.c src/ttg_ui.c src/ttg_graphics.c tests/test_app.c -o build/test_app
+./build/test_app
+PASS 12 variants, final physical buttons, zero/range limits
+PASS 6x, 3s GLCD/LCD/alarm, next manufacture continues, 16-cell progress, READY history
+PASS skill fixed on all existing orders; new order uses updated skill
+PASS final recheck returns to same page/time; page bounds
+PASS all-menu unavailable, 3s home return, manufacturing continues
+PASS cumulative 10-order cap after completion, NO ORDER, excluded commands rejected
+PASS menu/category/confirmation graphics
+gcc -std=c99 -Wall -Wextra -Werror -Wno-unused-function -Iboard tests/test_board_mapping.c -o build/test_board_mapping
+./build/test_board_mapping
+PASS: 16 matrix positions, no key, saved mapping, checksum corruption, duplicates, SW1 exclusion, output-pin rejection
+make: Leaving directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+make: Entering directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -mfloat-abi=soft -std=gnu99 -Os -g3 -ffunction-sections -fdata-sections -Wall -Wextra -Isrc -Iplatform -Iconfig -Ivendor/ucos2 -Ivendor/port -MMD -MP -Iboard src/main.c src/ttg_core.c src/ttg_ui.c src/ttg_graphics.c board/board.c board/PE12864_drv_5x7eng.c board/I2C_LCD_drv.c platform/startup.c vendor/port/os_cpu_c.c vendor/port/os_cpu_a.S vendor/ucos2/os_core.c vendor/ucos2/os_task.c vendor/ucos2/os_time.c vendor/ucos2/os_mutex.c vendor/ucos2/os_sem.c vendor/ucos2/os_flag.c vendor/ucos2/os_mbox.c vendor/ucos2/os_mem.c vendor/ucos2/os_q.c vendor/ucos2/os_tmr.c -Tplatform/stm32f103ve.ld -nostartfiles --specs=nano.specs --specs=nosys.specs -Wl,--gc-sections,-Map=build/time_to_go_board.map -o build/time_to_go_board.elf
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-objcopy -O ihex build/time_to_go_board.elf build/time_to_go_board.hex
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-objcopy -O binary build/time_to_go_board.elf build/time_to_go_board.bin
+/workspace/scratch/02523b575955/toolchain/root/usr/bin/arm-none-eabi-size build/time_to_go_board.elf
+   text	   data	    bss	    dec	    hex	filename
+  29468	    104	  43544	  73116	  11d9c	build/time_to_go_board.elf
+make: Leaving directory '/workspace/scratch/02523b575955/TIME_TO_GO'
+
+128x64 renderer preview visually inspected; no physical hardware test.
+Current HEX SHA256: debaf150252f970c34de2cd2ff8103f750646b52404133136e33e315a006f83a
